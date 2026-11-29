@@ -602,3 +602,81 @@ h1.bold-title, h1.title {
   width: 100%;
   display: block;
 }
+
+/* Advertising consent banner */
+#ads-consent[hidden], #ads-settings[hidden] {
+  display: none;
+}
+
+#ads-consent {
+  position: fixed;
+  z-index: 1000;
+  inset-inline: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  max-width: 39rem;
+  max-height: calc(100% - 2rem);
+  margin-inline: auto;
+  overflow: auto;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgb(32 63 92 / 15%);
+  border-radius: 4px;
+  background: linear-gradient(rgb(32 63 92 / 5%), rgb(32 63 92 / 5%)), #fff;
+  color: #203f5c;
+  box-shadow: 0 3px 12px rgb(32 63 92 / 12%);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+#ads-consent-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ads-consent-copy p {
+  margin: 0 0 0.2rem;
+}
+
+.ads-consent-copy a,
+.ads-consent-copy a:hover {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.ads-consent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.ads-consent-actions .button {
+  height: auto;
+  min-height: 2rem;
+  padding: 0.2rem 0.45rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #203f5c;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: normal;
+}
+
+.ads-consent-actions .button:hover {
+  background: #f3706a;
+  color: #172d41;
+}
+
+#ads-consent :focus-visible {
+  outline: 2px solid #203f5c;
+  outline-offset: 2px;
+}
